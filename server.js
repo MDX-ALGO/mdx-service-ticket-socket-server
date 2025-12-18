@@ -22,6 +22,11 @@ const io = new Server(server, {
         return callback(null, true);
       }
 
+      // Check if wildcard is in allowed list (allow all)
+      if (allowedOrigins.indexOf("*") !== -1) {
+        return callback(null, true);
+      }
+
       // Check if origin is in allowed list
       if (allowedOrigins.indexOf(origin) !== -1) {
         callback(null, true);
@@ -46,6 +51,10 @@ app.use(
         process.env.NODE_ENV === "development" ||
         !process.env.NODE_ENV
       ) {
+        return callback(null, true);
+      }
+      // Check if wildcard is in allowed list (allow all)
+      if (allowedOrigins.indexOf("*") !== -1) {
         return callback(null, true);
       }
       if (allowedOrigins.indexOf(origin) !== -1) {
